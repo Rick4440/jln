@@ -669,12 +669,34 @@ const guides = [
     "steps": "确认资格 → 准备资料 → 预约/申请 → 审查或考试 → 使用或领取结果",
     "caution": "驾照和车辆手续地区差异明显，要以警察署或驾照中心为准。",
     "link": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/index.html",
+    "page": "./driving-license-japan.html",
     "tags": [
       "驾照",
       "外免切替",
       "练车"
     ],
     "updated": "2026-07-09"
+  },
+  {
+    "id": "driving-camp-license",
+    "title": "合宿免许介绍和选择建议",
+    "category": "car-license",
+    "status": "高风险需复查",
+    "level": "编辑整理 + 用户经验",
+    "area": "全国通用 / 驾校差异大",
+    "users": "无法换领驾照、想从零考日本驾照或能连续请假参加合宿的人",
+    "deadline": "按驾校入校日、考试安排和个人假期确认。合宿周期、费用和保证范围会因学校、季节和考试结果变化。",
+    "docs": "在留卡、住民票、本人确认资料、眼镜或隐形眼镜、报名资料、支付方式等",
+    "steps": "确认是否能外免切替 → 比较通学和合宿 → 确认指定驾校、语言支持、费用和保证范围 → 报名入校 → 完成课程和考试",
+    "caution": "合宿免许不是外免切替。外籍申请人要提前确认语言支持、住民票、在留资格、考试语言、追加费用和取消规则。",
+    "link": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+    "page": "./driving-license-japan.html#camp",
+    "tags": [
+      "合宿免许",
+      "驾校",
+      "日本驾照"
+    ],
+    "updated": "2026-07-14"
   },
   {
     "id": "buy-car-parking-certificate",
