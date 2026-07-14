@@ -20,10 +20,10 @@
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#stages">按阶段</a>
-        <a href="#categories">办事分类</a>
-        <a href="#guides">办事指南</a>
-        <a href="./bank-mobile-card.html">银行通信</a>
+        <a href="#scenarios">高频场景</a>
+        <a href="#stages">全周期</a>
+        <a href="#categories">主题分类</a>
+        <a href="#guides">指南库</a>
         <a href="#official">官方入口</a>
       </div>
     </nav>
@@ -34,57 +34,129 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow">东京华人生活办事导航</div>
-          <h1>刚到东京，办事从这里开始。</h1>
-          <p>快速查清办理顺序、常见材料和官方入口，少走弯路。</p>
+          <h1>来日本生活，按事情办。</h1>
+          <p>从入境、落地、租房、手机银行，到医疗教育、驾照车辆，按用户实际场景整理流程、材料和官方入口。</p>
           <div class="search-box">
-            <input id="searchInput" type="search" placeholder="搜索：签证、转入届、手机卡、孩子入学…" aria-controls="guideGrid" aria-describedby="searchFeedback" />
+            <input id="searchInput" type="search" placeholder="搜索：租房、手机卡、住民票、孩子入学、换驾照…" aria-controls="guideGrid" aria-describedby="searchFeedback" />
             <button id="clearSearch" type="button">清空</button>
           </div>
           <p class="search-feedback" id="searchFeedback" aria-live="polite"></p>
           <div class="hero-actions">
-            <a class="btn primary" href="#checklist">我刚来日本</a>
-            <a class="btn" href="./bank-mobile-card.html">手机/银行/支付</a>
-            <a class="btn" href="#guides">查看办事指南</a>
+            <a class="btn primary" href="#scenarios">按场景找</a>
+            <a class="btn" href="#stages">按周期找</a>
+            <a class="btn" href="#guides">查全部指南</a>
           </div>
         </div>
-        <aside class="hero-card" aria-label="新人落地重点">
-          <div class="card-title">落地 14 天内重点</div>
+        <aside class="hero-card" aria-label="办事导航重点">
+          <div class="card-title">先按这 3 条线找</div>
           <ol>
-            <li>办理住所登记 / 转入届</li>
-            <li>加入健康保险或确认公司社保</li>
-            <li><a class="inline-link" href="./bank-mobile-card.html">准备银行开户与手机卡</a></li>
-            <li>有孩子的家庭联系教育委员会</li>
+            <li>按阶段：来日前、落地、租房入住、长期生活</li>
+            <li>按主题：在留、区役所、银行通信、医疗教育、驾照车辆</li>
+            <li>按场景：我现在要租房、办手机银行、换驾照、给孩子入学</li>
           </ol>
-          <p class="note">不同区、市町村要求可能不同，请以官方窗口最终说明为准。</p>
+          <p class="note">本站先做办事路径和官方入口，不做论坛、二手发布、相亲交友和信息流。</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section scenario-section" id="scenarios">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">高频场景</p>
+            <h2>我现在要办什么</h2>
+          </div>
+          <p class="section-desc">不要求用户先理解分类。直接按生活里真实遇到的事情进入，对应查看流程、材料、入口和注意事项。</p>
+        </div>
+        <div class="scenario-grid">
+          <a class="scenario-card primary-scenario" href="./arrival-14-days.html">
+            <small>刚到日本</small>
+            <strong>落地 14 天先办什么</strong>
+            <span>在留卡、住所登记、保险、年金、My Number。</span>
+          </a>
+          <a class="scenario-card" href="./pre-arrival.html">
+            <small>出发前</small>
+            <strong>入境前准备清单</strong>
+            <span>签证、COE、Visit Japan Web、行李禁限品。</span>
+          </a>
+          <a class="scenario-card" href="./renting-in-japan.html">
+            <small>找住处</small>
+            <strong>我要找房租房</strong>
+            <span>区域选择、SUUMO、HOME'S、中介、审查、初期费用。</span>
+          </a>
+          <a class="scenario-card" href="./move-in-utilities.html">
+            <small>入住后</small>
+            <strong>租到房后怎么办</strong>
+            <span>水电煤、家电家具、配送安装、垃圾分类。</span>
+          </a>
+          <a class="scenario-card" href="./bank-mobile-card.html">
+            <small>生活账户</small>
+            <strong>手机卡、银行和信用卡</strong>
+            <span>手机号、银行开户、国内 Visa 应急、日本信用卡。</span>
+          </a>
+          <a class="scenario-card" href="./driving-license-japan.html">
+            <small>长期出行</small>
+            <strong>中国驾照换日本驾照</strong>
+            <span>外免切替、材料、预约、合宿免许。</span>
+          </a>
+          <a class="scenario-card" href="#guides" data-search="孩子">
+            <small>家庭</small>
+            <strong>孩子入学和儿童手续</strong>
+            <span>教育委员会、入学、儿童手当、儿童医疗证。</span>
+          </a>
+          <a class="scenario-card" href="#guides" data-search="保险">
+            <small>医疗</small>
+            <strong>看病、保险和年金</strong>
+            <span>国民健康保险、社会保险、看病和福利。</span>
+          </a>
+          <a class="scenario-card" href="#official">
+            <small>入口</small>
+            <strong>直接找官方入口</strong>
+            <span>入管、区役所、警视厅、JAF、年金、教育等。</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="section stage-section" id="stages">
       <div class="container">
-        <div class="section-head stage-head">
-          <h2>按阶段找 · 先解决最紧急的问题</h2>
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">全周期</p>
+            <h2>按来日生活周期找</h2>
+          </div>
+          <p class="section-desc">从出发前到长期生活，把每个阶段最容易卡住的手续和生活事项串起来。</p>
         </div>
         <div class="stage-grid">
           <a class="stage-card" href="./pre-arrival.html">
             <span>01</span>
-            <h3>来日前</h3>
-            <p>签证类型、COE、住宿、资料准备、家属同行。</p>
+            <h3>来日前准备</h3>
+            <p>签证、COE、入境申报、禁限品、落地资料。</p>
           </a>
           <a class="stage-card active" href="./arrival-14-days.html">
             <span>02</span>
-            <h3>落地 14 天内</h3>
-            <p>在留卡、住民登记、保险、银行、手机卡、孩子入学。</p>
+            <h3>落地手续</h3>
+            <p>住所登记、保险、年金、My Number、区役所。</p>
           </a>
           <a class="stage-card" href="./renting-in-japan.html">
             <span>03</span>
-            <h3>生活稳定期</h3>
-            <p>租房搬家、宽带、水电煤、医疗、学校、语言学习。</p>
+            <h3>租房找房</h3>
+            <p>区域、房源平台、中介、审查、合同和初期费用。</p>
+          </a>
+          <a class="stage-card" href="./move-in-utilities.html">
+            <span>04</span>
+            <h3>入住搭建</h3>
+            <p>水电煤、家具家电、网络、垃圾规则、生活用品。</p>
+          </a>
+          <a class="stage-card" href="./bank-mobile-card.html">
+            <span>05</span>
+            <h3>账户支付</h3>
+            <p>手机卡、银行、信用卡、缴费和自动扣款。</p>
           </a>
           <a class="stage-card" href="./driving-license-japan.html">
-            <span>04</span>
-            <h3>长期居住</h3>
-            <p>驾照换领、合宿免许、租车买车、永住和长期手续。</p>
+            <span>06</span>
+            <h3>长期生活</h3>
+            <p>驾照换领、合宿免许、租车买车和长期手续。</p>
           </a>
         </div>
       </div>
@@ -123,10 +195,10 @@
       <div class="container">
         <div class="section-head split">
           <div>
-            <p class="eyebrow">生活办事分类</p>
-            <h2>按主题查找办事指南</h2>
+            <p class="eyebrow">主题分类</p>
+            <h2>按办事主题归档</h2>
           </div>
-          <p class="section-desc">涵盖在留手续、区役所登记、住房、通信、医疗、教育和交通等在日生活常见事项。</p>
+          <p class="section-desc">主题分类用于系统查找；同一篇指南也会出现在阶段和高频场景入口中。</p>
         </div>
         <div class="category-grid" id="categoryGrid"></div>
       </div>

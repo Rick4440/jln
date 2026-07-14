@@ -159,6 +159,16 @@ clearSearch.addEventListener('click', () => {
   renderGuides();
   searchInput.focus();
 });
+document.querySelectorAll('[data-search]').forEach(card => {
+  card.addEventListener('click', event => {
+    event.preventDefault();
+    activeCategory = 'all';
+    searchInput.value = card.dataset.search;
+    renderFilters();
+    renderGuides();
+    document.getElementById('guides').scrollIntoView({ behavior: 'smooth' });
+  });
+});
 closeDialog.addEventListener('click', () => dialog.close());
 menuBtn.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
