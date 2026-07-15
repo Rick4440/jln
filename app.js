@@ -41,9 +41,6 @@ function publicSourceLevel(level) {
 }
 
 function publicDeadline(deadline) {
-  if (deadline.includes('第一版只做流程导航')) {
-    return '不同事项的期限要求不同，请在办理前查看对应官方说明。';
-  }
   return deadline;
 }
 
@@ -91,10 +88,10 @@ function renderGuides() {
     return matchCategory && matchQuery;
   });
 
-  resultsMeta.textContent = `当前显示 ${filtered.length} 篇指南${activeCategory !== 'all' ? ` · ${categoryName(activeCategory)}` : ''}${q ? ` · 搜索“${searchInput.value.trim()}”` : ''}`;
+  resultsMeta.textContent = `${q ? '共' : '当前显示'} ${filtered.length} 篇${q ? '相关' : ''}指南${activeCategory !== 'all' ? ` · ${categoryName(activeCategory)}` : ''}${q ? ` · 搜索“${searchInput.value.trim()}”` : ''}`;
   searchFeedback.textContent = q
-    ? `找到 ${filtered.length} 篇相关指南 · 按 Enter 查看结果`
-    : `当前收录 ${guides.length} 篇办事指南，输入关键词即时筛选`;
+    ? `已匹配 ${filtered.length} 篇指南，按回车键查看结果列表`
+    : `提供 ${guides.length} 篇办事指南，可按关键词搜索`;
   guideGrid.innerHTML = filtered.length ? filtered.map(g => {
     const warn = g.status.includes('高风险') || g.status.includes('价格') || g.status.includes('待');
     return `<button class="guide-card" type="button" data-guide="${g.id}">
@@ -106,7 +103,7 @@ function renderGuides() {
       <p>${g.steps}</p>
       <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join('')}</div>
     </button>`;
-  }).join('') : `<div class="empty">没有找到相关内容。可以换个关键词，例如“签证”“租房”“孩子”“驾照”。</div>`;
+  }).join('') : `<div class="empty">暂未找到相关指南，请更换关键词或查看全部分类。可尝试“签证”“租房”“孩子”“驾照”等关键词。</div>`;
 
   guideGrid.querySelectorAll('[data-guide]').forEach(card => {
     card.addEventListener('click', () => openGuide(card.dataset.guide));
