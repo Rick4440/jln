@@ -81,8 +81,10 @@
             <div><dt>适合人群</dt><dd>${JLN.escapeHTML(guide.users)}</dd></div>
             <div><dt>办理期限</dt><dd>${JLN.escapeHTML(guide.deadline)}</dd></div>
             <div><dt>常见材料</dt><dd>${JLN.escapeHTML(guide.docs)}</dd></div>
+            <div><dt>办理地点</dt><dd>${JLN.escapeHTML(content?.place || '请按官方页面确认对应受理窗口或线上入口。')}</dd></div>
             <div><dt>适用范围</dt><dd>${JLN.escapeHTML(guide.area)}</dd></div>
-            <div><dt>费用与时间</dt><dd>${content ? '已在下方步骤和官方来源中按具体事项说明；地方费用仍以居住地自治体为准。' : '请以官方说明、受理窗口或服务机构的最新信息为准。'}</dd></div>
+            <div><dt>费用</dt><dd>${JLN.escapeHTML(content?.fee || '请以官方说明、受理窗口或服务机构的最新信息为准。')}</dd></div>
+            <div><dt>预计时间</dt><dd>${JLN.escapeHTML(content?.duration || '受理和处理时间按机构、地区及个人情况不同。')}</dd></div>
             <div><dt>信息更新</dt><dd>${JLN.escapeHTML(content?.reviewedAt || guide.updated)} · ${JLN.escapeHTML(JLN.publicSourceLevel(guide.level))}</dd></div>
           </dl>
         </div>
