@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rick4440.github.io/jln/sitemap.xml

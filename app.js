@@ -6,11 +6,6 @@ const clearSearch = document.getElementById('clearSearch');
 const searchFeedback = document.getElementById('searchFeedback');
 const resultsMeta = document.getElementById('resultsMeta');
 const officialGrid = document.getElementById('officialGrid');
-const dialog = document.getElementById('guideDialog');
-const closeDialog = document.getElementById('closeDialog');
-const modalCategory = document.getElementById('modalCategory');
-const modalTitle = document.getElementById('modalTitle');
-const modalBody = document.getElementById('modalBody');
 const menuBtn = document.getElementById('menuBtn');
 const navLinks = document.getElementById('navLinks');
 
@@ -47,22 +42,13 @@ function publicDeadline(deadline) {
 function renderCategories() {
   categoryGrid.innerHTML = categories.map((cat, index) => {
     const count = guides.filter(g => g.category === cat.id).length;
-    return `<button class="category-card" type="button" data-category="${cat.id}">
+    return `<a class="category-card" href="${JLN.categoryUrl(cat.id)}">
       <span class="category-index">${String(index + 1).padStart(2, '0')}</span>
       <h3>${cat.title}</h3>
       <p>${cat.desc}</p>
-      <span class="category-count">${count} 篇指南</span>
-    </button>`;
+      <span class="category-count">${count} 篇指南 · 查看分类 →</span>
+    </a>`;
   }).join('');
-
-  categoryGrid.querySelectorAll('[data-category]').forEach(card => {
-    card.addEventListener('click', () => {
-      activeCategory = card.dataset.category;
-      renderFilters();
-      renderGuides();
-      document.getElementById('guides').scrollIntoView({ behavior: 'smooth' });
-    });
-  });
 }
 
 function renderFilters() {
@@ -94,7 +80,7 @@ function renderGuides() {
     : `提供 ${guides.length} 篇办事指南，可按关键词搜索`;
   guideGrid.innerHTML = filtered.length ? filtered.map(g => {
     const warn = g.status.includes('高风险') || g.status.includes('价格') || g.status.includes('待');
-    return `<button class="guide-card" type="button" data-guide="${g.id}">
+    return `<a class="guide-card" href="${JLN.guideUrl(g.id)}">
       <div class="guide-top">
         <span class="badge ${warn ? 'warn' : ''}">${publicStatus(g.status)}</span>
         <span class="badge">${publicSourceLevel(g.level)}</span>
@@ -102,36 +88,9 @@ function renderGuides() {
       <h3>${g.title}</h3>
       <p>${g.steps}</p>
       <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join('')}</div>
-    </button>`;
+      <span class="card-link">查看办理指南 →</span>
+    </a>`;
   }).join('') : `<div class="empty">暂未找到相关指南，请更换关键词或查看全部分类。可尝试“签证”“租房”“孩子”“驾照”等关键词。</div>`;
-
-  guideGrid.querySelectorAll('[data-guide]').forEach(card => {
-    card.addEventListener('click', () => openGuide(card.dataset.guide));
-  });
-}
-
-function openGuide(id) {
-  const g = guides.find(item => item.id === id);
-  if (!g) return;
-  modalCategory.textContent = categoryName(g.category);
-  modalTitle.textContent = g.title;
-  const pageLink = g.page
-    ? `<dt>完整指南</dt><dd><a href="${g.page}">查看完整页面 →</a></dd>`
-    : '';
-  modalBody.innerHTML = `<dl>
-    <dt>适合人群</dt><dd>${g.users}</dd>
-    <dt>适用地区</dt><dd>${g.area}</dd>
-    <dt>办理期限</dt><dd>${publicDeadline(g.deadline)}</dd>
-    <dt>常见材料</dt><dd>${g.docs}</dd>
-    <dt>办理流程</dt><dd>${g.steps}</dd>
-    <dt>注意事项</dt><dd>${g.caution}</dd>
-    <dt>信息来源</dt><dd>${publicSourceLevel(g.level)}</dd>
-    <dt>信息状态</dt><dd>${publicStatus(g.status)}</dd>
-    <dt>最后更新</dt><dd>${g.updated}</dd>
-    ${pageLink}
-    <dt>官方入口</dt><dd><a href="${g.link}" target="_blank" rel="noopener">打开官方页面 ↗</a></dd>
-  </dl>`;
-  dialog.showModal();
 }
 
 function renderOfficialLinks() {
@@ -148,7 +107,7 @@ searchInput.addEventListener('input', renderGuides);
 searchInput.addEventListener('keydown', event => {
   if (event.key === 'Enter' && searchInput.value.trim()) {
     event.preventDefault();
-    document.getElementById('guides').scrollIntoView({ behavior: 'smooth' });
+    window.location.href = `./search.html?q=${encodeURIComponent(searchInput.value.trim())}`;
   }
 });
 clearSearch.addEventListener('click', () => {
@@ -159,14 +118,9 @@ clearSearch.addEventListener('click', () => {
 document.querySelectorAll('[data-search]').forEach(card => {
   card.addEventListener('click', event => {
     event.preventDefault();
-    activeCategory = 'all';
-    searchInput.value = card.dataset.search;
-    renderFilters();
-    renderGuides();
-    document.getElementById('guides').scrollIntoView({ behavior: 'smooth' });
+    window.location.href = `./search.html?q=${encodeURIComponent(card.dataset.search)}`;
   });
 });
-closeDialog.addEventListener('click', () => dialog.close());
 menuBtn.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(isOpen));
